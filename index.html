@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Food Ordering</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🍔 Online Food Ordering</h1>
+</header>
+
+<div class="container" id="menu"></div>
+
+<h2>🛒 Cart</h2>
+<div id="cart"></div>
+<h3 id="total">Total: ₹0</h3>
+
+<!-- ✅ STEP 2 WRITE HERE -->
+<h2>Select Order Type</h2>
+
+<label>
+  <input type="radio" name="orderType" value="Table Booking" onchange="selectOrderType(this.value)">
+  Table Booking
+</label>
+
+<label style="margin-left:20px;">
+  <input type="radio" name="orderType" value="Takeaway" onchange="selectOrderType(this.value)">
+  Takeaway
+</label>
+
+<br><br>
+
+<div id="tableForm" style="display:none;">
+  <h3>Table Booking Details</h3>
+  <input type="text" id="customerName" placeholder="Enter Your Name"><br><br>
+  <input type="number" id="guests" placeholder="Number of Guests"><br><br>
+  <input type="datetime-local" id="bookingTime"><br><br>
+</div>
+
+<button onclick="placeOrder()">Place Order</button>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Confirmation</title>
+</head>
+<body>
+
+<h1>🎉 Order Confirmed!</h1>
+
+<p>Thank you {{ order[1] }} 😊</p>
+<p>Order Type: {{ order[2] }}</p>
+<p>Items: {{ order[3] }}</p>
+<p>Total Amount: ₹{{ order[4] }}</p>
+
+<br>
+<a href="/">Back to Home</a>
+
+</body>
+</html>
+
+<script>
+const data = JSON.parse(localStorage.getItem("orderData"));
+const orderDiv = document.getElementById("orderInfo");
+
+if (data) {
+    let html = `<h3>Order Type: ${data.type}</h3>`;
+    html += "<h3>Items Ordered:</h3>";
+
+    data.items.forEach(item => {
+        html += `<p>${item.name} - ₹${item.price} × ${item.quantity}</p>`;
+    });
+
+    html += `<h2>Total: ₹${data.total}</h2>`;
+
+    if (data.type === "Table Booking") {
+        html += `
+            <h3>Booking Details:</h3>
+            <p>Name: ${data.name}</p>
+            <p>Guests: ${data.guests}</p>
+            <p>Time: ${data.time}</p>
+        `;
+    }
+
+    orderDiv.innerHTML = html;
+} else {
+    orderDiv.innerHTML = "<p>No order found!</p>";
+}
+</script>
+
+</body>
+</html>
